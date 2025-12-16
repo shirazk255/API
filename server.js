@@ -79,7 +79,7 @@ app.get('/api/painting/artist/:id', (req, res) => {
 
 app.get('/api/painting/year/:min/:max', (req, res) => {
   const min = parseInt(req.params.min);
-  const max = parseInt(req.params.max);   // Fixed: removed the buggy );
+  const max = parseInt(req.params.max);  
   const result = paintings.filter(p => p.yearOfWork >= min && p.yearOfWork <= max);
   result.length > 0 ? res.json(result) : notFound(res, 'paintings in this year range');
 });
